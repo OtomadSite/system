@@ -337,9 +337,11 @@ export class ApiCallService implements OnApplicationShutdown {
 				// Rate limit
 				const rateLimit = await this.rateLimiterService.limit(limit as IEndpointMeta['limit'] & { key: NonNullable<string> }, limitActor, factor);
 				
-				/* ↓Mi-OtoSiS：リノート専用レート制限↓ */
+				/* ↓Mi-OtoSiS：特別レート制限↓ */
 				let renoteRateLimit: typeof rateLimit = null;
+				let publicNoteRateLimit: typeof rateLimit = null;
 
+				// Mi-OtoSiS：リノート専用レート制限
 				if (ep.name === "notes/create" && data.renoteId != null) {
 					renoteRateLimit = await this.rateLimiterService.limit({
 						key: "notes/create:renote",
@@ -348,11 +350,8 @@ export class ApiCallService implements OnApplicationShutdown {
 						minInterval: 1000 * 20,
 					}, limitActor, factor);
 				}
-				/* ↑Mi-OtoSiS：リノート専用レート制限↑ */
 
-				/* ↓Mi-OtoSiS：全体公開ノート専用レート制限↓ */
-				let publicNoteRateLimit: typeof rateLimit = null;
-
+				// Mi-OtoSiS：全体公開専用レート制限
 				if (ep.name === "notes/create" && (data.visibility == null || data.visibility === "public")) {
 					publicNoteRateLimit = await this.rateLimiterService.limit({
 						key: "notes/create:public",
