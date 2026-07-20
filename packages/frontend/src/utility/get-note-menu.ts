@@ -651,6 +651,12 @@ export function getRenoteMenu(props: {
 					}).then((res) => {
 						os.toast(i18n.ts.renoted);
 						globalEvents.emit('notePosted', res.createdNote);
+					}).catch(err => {
+						// Mi-OtoSiS：リノート時にレート制限をキャッチ出来る様に。
+						os.alert({
+							type: 'error',
+							text: err.message + '\n' + err.id
+						});
 					});
 				}
 			},
@@ -700,6 +706,12 @@ export function getRenoteMenu(props: {
 					}).then((res) => {
 						os.toast(i18n.ts.renoted);
 						globalEvents.emit('notePosted', res.createdNote);
+					}).catch(err => {
+						// Mi-OtoSiS：リノート時にレート制限をキャッチ出来る様に。
+						os.alert({
+							type: 'error',
+							text: err.message + '\n' + err.id
+						});
 					});
 				}
 			},
@@ -742,6 +754,12 @@ export function getRenoteMenu(props: {
 							}).then((res) => {
 								os.toast(i18n.tsx.renotedToX({ name: channel.name }));
 								globalEvents.emit('notePosted', res.createdNote);
+							}).catch(err => {
+								// Mi-OtoSiS：リノート時にレート制限をキャッチ出来る様に。
+								os.alert({
+									type: 'error',
+									text: err.message + '\n' + err.id
+								});
 							});
 						}
 					},

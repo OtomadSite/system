@@ -22,7 +22,7 @@ export const meta = {
 
 	limit: {
 		duration: ms('1hour'),
-		max: 300,
+		max: 96, // Mi-OtoSiS：レート制限を300から96に変更。
 	},
 
 	kind: 'write:notes',

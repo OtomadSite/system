@@ -336,14 +336,44 @@ export class ApiCallService implements OnApplicationShutdown {
 			if (limitActor != null && factor > 0) {
 				// Rate limit
 				const rateLimit = await this.rateLimiterService.limit(limit as IEndpointMeta['limit'] & { key: NonNullable<string> }, limitActor, factor);
-				if (rateLimit != null) {
+				
+				/* ↓Mi-OtoSiS：リノート専用レート制限↓ */
+				let renoteRateLimit: typeof rateLimit = null;
+
+				if (ep.name === "notes/create" && data.renoteId != null) {
+					renoteRateLimit = await this.rateLimiterService.limit({
+						key: "notes/create:renote",
+						duration: 1000 * 60 * 10,
+						max: 8,
+						minInterval: 1000 * 20,
+					}, limitActor, factor);
+				}
+				/* ↑Mi-OtoSiS：リノート専用レート制限↑ */
+
+				/* ↓Mi-OtoSiS：全体公開ノート専用レート制限↓ */
+				let publicNoteRateLimit: typeof rateLimit = null;
+
+				if (ep.name === "notes/create" && (data.visibility == null || data.visibility === "public")) {
+					publicNoteRateLimit = await this.rateLimiterService.limit({
+						key: "notes/create:public",
+						duration: 1000 * 60 * 10,
+						max: 16,
+					}, limitActor, factor);
+				}
+				/* ↑Mi-OtoSiS：全体公開ノート専用レート制限↑ */
+
+				/* ↓Mi-OtoSiS：レート制限汎用発火↓ */
+				const firedRateLimit = rateLimit ?? renoteRateLimit ?? publicNoteRateLimit;
+
+				if (firedRateLimit != null) {
 					throw new ApiError({
 						message: 'Rate limit exceeded. Please try again later.',
 						code: 'RATE_LIMIT_EXCEEDED',
 						id: 'd5826d14-3982-4d2e-8011-b9e9f02499ef',
 						httpStatusCode: 429,
-					}, rateLimit.info);
+					}, firedRateLimit.info);
 				}
+				/* ↑Mi-OtoSiS：レート制限汎用発火↑ */
 			}
 		}
 
