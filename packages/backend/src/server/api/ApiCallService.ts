@@ -314,13 +314,14 @@ export class ApiCallService implements OnApplicationShutdown {
 
 		if (ep.meta.limit) {
 			let limitActor: string | null = null;
-			if (user) {
+			
+			if (process.env.NODE_ENV === 'production' && (request.ip === '::1' || request.ip === '127.0.0.1')) {
+				// Mi-OtoSiS：同一ホストからのリクエストは、レート制限の対象外とする。
+				this.logger.warn('Recieved API request from localhost IP address for rate limiting in production environment. This is likely due to an improper trustProxy setting in the config file.');
+				limitActor = null;
+			} else if (user) {
 				limitActor = user.id;
 			} else if (this.config.enableIpRateLimit) {
-				if (process.env.NODE_ENV === 'production' && (request.ip === '::1' || request.ip === '127.0.0.1')) {
-					this.logger.warn('Recieved API request from localhost IP address for rate limiting in production environment. This is likely due to an improper trustProxy setting in the config file.');
-				}
-
 				limitActor = getIpHash(request.ip);
 			}
 
