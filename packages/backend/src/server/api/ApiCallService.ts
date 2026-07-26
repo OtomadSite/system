@@ -360,7 +360,7 @@ export class ApiCallService implements OnApplicationShutdown {
 						max: 16,
 					}, limitActor, factor);
 				}
-				/* ↑Mi-OtoSiS：全体公開ノート専用レート制限↑ */
+				/* ↑Mi-OtoSiS：特別レート制限↑ */
 
 				/* ↓Mi-OtoSiS：レート制限汎用発火↓ */
 				const firedRateLimit = rateLimit ?? renoteRateLimit ?? publicNoteRateLimit;
