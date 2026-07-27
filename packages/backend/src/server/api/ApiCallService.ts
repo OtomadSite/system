@@ -348,7 +348,7 @@ export class ApiCallService implements OnApplicationShutdown {
 						key: "notes/create:renote",
 						duration: 1000 * 60 * 10,
 						max: 8,
-						minInterval: 1000 * 20,
+						minInterval: 1000 * 10,
 					}, limitActor, factor);
 				}
 
