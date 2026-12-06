@@ -3594,6 +3594,18 @@ _otomadSite:
     nicomissDescription: "ニコミスと連携できます。"
     showAllRanking: "ランキングをもっと見る"
     noRankingEntries: "ランキングはまだありません。"
+  _ranking:
+    noBoard: "ランキングはまだありません。"
+    notFound: "このジャンルのランキングはありません。"
+    previousBoard: "前のランキング"
+    nextBoard: "次のランキング"
+    weeklyBoardLabel: "{year}年第{week}週"
+    points: "ポイント"
+    views: "再生"
+    comments: "コメント"
+    mylists: "マイリスト"
+    likes: "いいね"
+    ownerUnknown: "（投稿者不明）"
     _sites:
       nicovideo: "ニコニコ動画"
       youtube: "YouTube"
@@ -3604,6 +3616,11 @@ _otomadSite:
       hourly: "毎時"
       daily: "日間"
       weekly: "週間"
+    _movement:
+      up: "上昇"
+      down: "下降"
+      same: "変わらず"
+      new: "新登場"
   _circle:
     replyInformation: "サークル限定ノートへの返信では、公開範囲が引き継がれます。"
     visibleTo: "公開先"

@@ -13416,6 +13416,52 @@ export interface Locale extends ILocale {
              * ランキングはまだありません。
              */
             "noRankingEntries": string;
+        };
+        "_ranking": {
+            /**
+             * ランキングはまだありません。
+             */
+            "noBoard": string;
+            /**
+             * このジャンルのランキングはありません。
+             */
+            "notFound": string;
+            /**
+             * 前のランキング
+             */
+            "previousBoard": string;
+            /**
+             * 次のランキング
+             */
+            "nextBoard": string;
+            /**
+             * {year}年第{week}週
+             */
+            "weeklyBoardLabel": ParameterizedString<"year" | "week">;
+            /**
+             * ポイント
+             */
+            "points": string;
+            /**
+             * 再生
+             */
+            "views": string;
+            /**
+             * コメント
+             */
+            "comments": string;
+            /**
+             * マイリスト
+             */
+            "mylists": string;
+            /**
+             * いいね
+             */
+            "likes": string;
+            /**
+             * （投稿者不明）
+             */
+            "ownerUnknown": string;
             "_sites": {
                 /**
                  * ニコニコ動画
@@ -13438,17 +13484,35 @@ export interface Locale extends ILocale {
             };
             "_boardTypes": {
                 /**
-                 * 時間別
+                 * 毎時
                  */
                 "hourly": string;
                 /**
-                 * 日別
+                 * 日間
                  */
                 "daily": string;
                 /**
                  * 週間
                  */
                 "weekly": string;
+            };
+            "_movement": {
+                /**
+                 * 上昇
+                 */
+                "up": string;
+                /**
+                 * 下降
+                 */
+                "down": string;
+                /**
+                 * 変わらず
+                 */
+                "same": string;
+                /**
+                 * 新登場
+                 */
+                "new": string;
             };
         };
         "_circle": {

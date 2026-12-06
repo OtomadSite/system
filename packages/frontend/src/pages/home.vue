@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 -->
 
 <template>
-<PageWithHeader :displayMyAvatar="true" :canOmitTitle="true">
+<PageWithHeader :displayMyAvatar="true">
 	<div class="_spacer" style="--MI_SPACER-w: 1100px;">
 		<div class="_gaps_m">
 			<div :class="$style.links">
@@ -22,7 +22,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				</component>
 			</div>
 			<div :class="$style.rankings">
-				<XRanking v-for="ranking in rankings" :key="ranking.siteId + ranking.genreId" :siteId="ranking.siteId" :genreId="ranking.genreId" :boardTypes="ranking.boardTypes"/>
+				<XRanking v-for="genre in rankingGenres" :key="genre.siteId + genre.genreId" :siteId="genre.siteId" :genreId="genre.genreId" :boardTypes="genre.boardTypes"/>
 			</div>
 		</div>
 	</div>
@@ -33,6 +33,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 import XRanking from "./home.ranking.vue";
 import { i18n } from "@/i18n.js";
 import { definePage } from "@/page.js";
+import { rankingGenres } from "@/utility/ranking-api.js";
 
 const links = [{
 	key: "timeline",
@@ -62,25 +63,6 @@ const links = [{
 	icon: "ti ti-link",
 	title: i18n.ts._otomadSite._home.nicomiss,
 	description: i18n.ts._otomadSite._home.nicomissDescription,
-}];
-
-// YouTubeは取得が1日1回なので、時間別が無い。
-const rankings: {
-	siteId: "nicovideo" | "youtube";
-	genreId: "otomad" | "are";
-	boardTypes: ("hourly" | "daily" | "weekly")[];
-}[] = [{
-	siteId: "nicovideo",
-	genreId: "otomad",
-	boardTypes: ["hourly", "daily", "weekly"],
-}, {
-	siteId: "nicovideo",
-	genreId: "are",
-	boardTypes: ["hourly", "daily", "weekly"],
-}, {
-	siteId: "youtube",
-	genreId: "otomad",
-	boardTypes: ["daily", "weekly"],
 }];
 
 definePage(() => ({

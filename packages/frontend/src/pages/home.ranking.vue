@@ -5,9 +5,9 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <template>
 <section class="_panel" :class="$style.root">
-	<MkA :to="rankingPath" :class="$style.title">
+	<div :class="$style.title">
 		<i class="ti ti-trophy"></i> {{ title }}
-	</MkA>
+	</div>
 	<MkTab v-model="boardType" :tabs="tabs"/>
 	<MkLoading v-if="fetching"/>
 	<MkError v-else-if="failed" @retry="load"/>
@@ -32,51 +32,36 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts" setup>
 import { computed, ref, watch } from "vue";
 import type { Tab } from "@/components/MkTab.vue";
+import type { RankingBoardType, RankingEntry, RankingGenreId, RankingSiteId } from "@/utility/ranking-api.js";
 import MkTab from "@/components/MkTab.vue";
 import { i18n } from "@/i18n.js";
-
-type BoardType = "hourly" | "daily" | "weekly";
-
-type RankingEntry = {
-	place: number;
-	item: {
-		id: string;
-		title: string;
-		originUrl: string | null;
-		thumbnailUrl: string | null;
-	};
-};
-
-type LatestBoardResponse = {
-	body: { entries: RankingEntry[] } | null;
-};
-
-const rankingApiUrl = "https://ranking.otomad.site/api/v1";
+import { fetchLatestRankingBoard, getRankingGenreTitle } from "@/utility/ranking-api.js";
 
 const props = withDefaults(defineProps<{
-	siteId: "nicovideo" | "youtube";
-	genreId: "otomad" | "are";
-	boardTypes: BoardType[];
+	siteId: RankingSiteId;
+	genreId: RankingGenreId;
+	boardTypes: RankingBoardType[];
 	limit?: number;
 }>(), {
 	limit: 5,
 });
 
-const boardType = ref<BoardType>(props.boardTypes.includes("daily") ? "daily" : props.boardTypes[0]);
+// 先頭の種別を既定にする（ニコニコ動画は毎時、毎時が無いYouTubeは日間）。
+const boardType = ref<RankingBoardType>(props.boardTypes[0]);
 const entries = ref<RankingEntry[]>([]);
 const fetching = ref(true);
 const failed = ref(false);
-const cache = new Map<BoardType, RankingEntry[]>();
+const cache = new Map<RankingBoardType, RankingEntry[]>();
 let latestRequestId = 0;
 
-const rankingPath = computed(() => `/ranking/${props.siteId}/${props.genreId}`);
+const rankingPath = computed(() => `/ranking/${props.siteId}/${props.genreId}?type=${boardType.value}`);
 
-const title = computed(() => `${i18n.ts._otomadSite._home._sites[props.siteId]} ${i18n.ts._otomadSite._home._genres[props.genreId]}`);
+const title = computed(() => getRankingGenreTitle(props.siteId, props.genreId));
 
 const tabs = computed(() => props.boardTypes.map((type) => ({
 	key: type,
-	label: i18n.ts._otomadSite._home._boardTypes[type],
-})) satisfies Tab<BoardType>[]);
+	label: i18n.ts._otomadSite._ranking._boardTypes[type],
+})) satisfies Tab<RankingBoardType>[]);
 
 async function load(): Promise<void> {
 	const requestId = ++latestRequestId;
@@ -94,12 +79,9 @@ async function load(): Promise<void> {
 	failed.value = false;
 
 	try {
-		const response = await window.fetch(`${rankingApiUrl}/sites/${props.siteId}/genres/${props.genreId}/boards/latest?type=${type}`);
-
 		// まだボードが無い場合は、空として扱う。
-		if (response.status !== 404 && !response.ok) throw new Error(`ranking api responded with status ${response.status}`);
-
-		const result = response.status === 404 ? [] : ((await response.json()) as LatestBoardResponse).body?.entries.slice(0, props.limit) ?? [];
+		const board = await fetchLatestRankingBoard(props.siteId, props.genreId, type);
+		const result = board?.entries.slice(0, props.limit) ?? [];
 		cache.set(type, result);
 
 		// 取得中に別の種別へ切り替えられた場合は、結果を捨てる。

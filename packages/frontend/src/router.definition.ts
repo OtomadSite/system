@@ -29,6 +29,15 @@ export const ROUTE_DEF = [{
 	path: '/timeline',
 	component: PageTimeline,
 }, {
+	path: "/ranking",
+	redirect: "/ranking/nicovideo/otomad",
+}, {
+	path: "/ranking/:siteId/:genreId/:boardId?",
+	component: page(() => import("@/pages/ranking.vue")),
+	query: {
+		type: "type",
+	},
+}, {
 	path: '/@:username/pages/:pageName(*)',
 	component: page(() => import('@/pages/page.vue')),
 }, {
