@@ -13383,6 +13383,74 @@ export interface Locale extends ILocale {
          * <p>公衆タイムラインは、誰もが自由に発言できる場です！話題や参加者を制限するようなことはやめましょう。</p>
          */
         "publicTimelineRules": string;
+        "_home": {
+            /**
+             * みんなの投稿を、時系列で見られます。
+             */
+            "timelineDescription": string;
+            /**
+             * おすすめのノートを見られます。
+             */
+            "featuredDescription": string;
+            /**
+             * アネックス
+             */
+            "annex": string;
+            /**
+             * お知らせなどを見られます。
+             */
+            "annexDescription": string;
+            /**
+             * ニコミス連携
+             */
+            "nicomiss": string;
+            /**
+             * ニコミスと連携できます。
+             */
+            "nicomissDescription": string;
+            /**
+             * ランキングをもっと見る
+             */
+            "showAllRanking": string;
+            /**
+             * ランキングはまだありません。
+             */
+            "noRankingEntries": string;
+            "_sites": {
+                /**
+                 * ニコニコ動画
+                 */
+                "nicovideo": string;
+                /**
+                 * YouTube
+                 */
+                "youtube": string;
+            };
+            "_genres": {
+                /**
+                 * 音MAD
+                 */
+                "otomad": string;
+                /**
+                 * 例のアレ
+                 */
+                "are": string;
+            };
+            "_boardTypes": {
+                /**
+                 * 時間別
+                 */
+                "hourly": string;
+                /**
+                 * 日別
+                 */
+                "daily": string;
+                /**
+                 * 週間
+                 */
+                "weekly": string;
+            };
+        };
         "_circle": {
             /**
              * サークル限定ノートへの返信では、公開範囲が引き継がれます。

@@ -24,7 +24,7 @@ function chatPage(...args: Parameters<typeof page>) {
 export const ROUTE_DEF = [{
 	name: 'index',
 	path: '/',
-	component: $i ? PageTimeline : page(() => import('@/pages/welcome.vue')),
+	component: $i ? page(() => import("@/pages/home.vue")) : page(() => import("@/pages/welcome.vue")),
 }, {
 	path: '/timeline',
 	component: PageTimeline,

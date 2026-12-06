@@ -3585,6 +3585,25 @@ _qr:
 
 _otomadSite:
   publicTimelineRules: "<p>公衆タイムラインは、誰もが自由に発言できる場です！話題や参加者を制限するようなことはやめましょう。</p>"
+  _home:
+    timelineDescription: "みんなの投稿を、時系列で見られます。"
+    featuredDescription: "おすすめのノートを見られます。"
+    annex: "アネックス"
+    annexDescription: "お知らせなどを見られます。"
+    nicomiss: "ニコミス連携"
+    nicomissDescription: "ニコミスと連携できます。"
+    showAllRanking: "ランキングをもっと見る"
+    noRankingEntries: "ランキングはまだありません。"
+    _sites:
+      nicovideo: "ニコニコ動画"
+      youtube: "YouTube"
+    _genres:
+      otomad: "音MAD"
+      are: "例のアレ"
+    _boardTypes:
+      hourly: "毎時"
+      daily: "日間"
+      weekly: "週間"
   _circle:
     replyInformation: "サークル限定ノートへの返信では、公開範囲が引き継がれます。"
     visibleTo: "公開先"

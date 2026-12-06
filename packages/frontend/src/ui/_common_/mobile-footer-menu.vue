@@ -17,6 +17,12 @@ SPDX-License-Identifier: AGPL-3.0-only
 		</div>
 	</button>
 
+	<button :class="$style.item" class="_button" @click="mainRouter.push('/timeline')">
+		<div :class="$style.itemInner">
+			<i :class="$style.itemIcon" class="ti ti-timeline"></i>
+		</div>
+	</button>
+
 	<button :class="$style.item" class="_button" @click="mainRouter.push('/my/notifications')">
 		<div :class="$style.itemInner">
 			<i :class="$style.itemIcon" class="ti ti-bell"></i>
@@ -81,7 +87,7 @@ watch(rootEl, () => {
 	z-index: 1;
 	padding-bottom: env(safe-area-inset-bottom, 0px);
 	display: grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
 	width: 100%;
 	box-sizing: border-box;
 	background: var(--MI_THEME-navBg);
